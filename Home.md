@@ -10,13 +10,15 @@ We assume that a database named **radius** has already been created . Now ,we ne
 
 `mysql -u root -p radius < /etc/freeradius/sql/mysql/schema.sql`
 
-`sql {`
-    	`database = "mysql"  //Set the database to mysql`
-    	`driver = "rlm_sql_${database}" //Which FreeRADIUS driver to us`
-    	`# Connection info:`
-    	`server = "localhost"`
-    	`#port = 3306`
-    	`login = "root"`
-    	`password = "root"`
-    	`radius_db = "radius"//The database which we are going to use`
-`………}`
+Just add 1 or more user entries in the respective tables and then change the following sql module in sql.conf file:
+
+`sql {
+    	database = "mysql"  //Set the database to mysql
+    	driver = "rlm_sql_${database}" //Which FreeRADIUS driver to us
+    	# Connection info:
+    	server = "localhost"
+    	#port = 3306
+    	login = "root"
+    	password = "root"
+    	radius_db = "radius"//The database which we are going to use
+………}`

@@ -12,7 +12,7 @@ We assume that a database named **radius** has already been created . Now ,we ne
 
 Just add 1 or more user entries in the respective tables and then change the following sql module in sql.conf file:
 
- `sql {
+ sql {
      	database = "mysql"  //Set the database to mysql
      	driver = "rlm_sql_${database}" //Which FreeRADIUS driver to us
      	# Connection info:
@@ -21,7 +21,7 @@ Just add 1 or more user entries in the respective tables and then change the fol
      	login = "root"
      	password = "root"
      	radius_db = "radius"//The database which we are going to use
-………}`
+………}
 
 To let FreeRADIUS include the SQL module upon startup, uncomment the following line in radiusd.conf
 (/usr/local/etc/ra> ddb/radiusd.conf):
@@ -29,6 +29,8 @@ To let FreeRADIUS include the SQL module upon startup, uncomment the following l
 `INCLUDE sql.conf`
 
 To use the SQL module as a user store, uncomment the sql line in the authorize, accounting and session sections in “/usr/freeradius/sites-enabled/default” file.
+
+Restart freeradius in production mode ********(radiusd)******** and it will use the sql tables from now onwards.
 
 
 

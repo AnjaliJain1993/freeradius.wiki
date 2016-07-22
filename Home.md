@@ -30,7 +30,7 @@ To let FreeRADIUS include the SQL module upon startup, uncomment the following l
 
 To use the SQL module as a user store, uncomment the sql line in the authorize, accounting and session sections in “/usr/freeradius/sites-enabled/default” file.
 
-Restart freeradius in production mode ********(radiusd)******** and it will use the sql tables from now onwards.
+Restart freeradius in production mode **(radiusd)** and it will use the sql tables from now onwards.
 
 
 
